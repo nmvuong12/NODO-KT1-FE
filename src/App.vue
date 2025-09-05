@@ -1,26 +1,32 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png" />
-  <HelloWorld msg="Welcome to Your Vue.js App" />
+  <div class="main-layout">
+    <header-app></header-app>
+    <div class="content-container">
+      <side-bar></side-bar>
+      <router-view></router-view>
+    </div>
+  </div>
 </template>
 
-<script>
-import HelloWorld from "./components/HelloWorld.vue";
-
-export default {
-  name: "App",
-  components: {
-    HelloWorld,
-  },
-};
+<script setup>
+import HeaderApp from "./components/HeaderApp.vue";
+import SideBar from "./components/SideBar.vue";
 </script>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+/* Layout tổng */
+.main-layout {
+  display: flex;
+  flex-direction: column; /* Sắp xếp các thành phần theo chiều dọc */
+  height: 100vh;
+}
+
+/* Container chứa Sidebar và Table */
+.content-container {
+  display: flex;
+  flex: 1; /* Chiếm hết không gian còn lại */
+  margin-top: 50px; /* Đảm bảo không bị che khuất bởi header */
+  width: 100%;
+  height: calc(100vh - 60px); /* Chiều cao đầy đủ trừ header */
 }
 </style>
